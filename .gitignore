@@ -452,3 +452,7 @@ tools/ImageCropper/**/*.png
 
 config
 debug
+
+# Local dev artifacts (Claude Code workspace state + local MXU runtime preview)
+.omc/
+runtime/

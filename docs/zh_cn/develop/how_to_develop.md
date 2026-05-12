@@ -56,7 +56,26 @@
 
 5. 发布您的版本
 
-    本模板附带 GitHub Actionss 工作流的配置文件，CI 检测到 tag 会自动将 [MFAAvalonia](https://github.com/SweetSmellFox/MFAAvalonia) 与你的项目一同打包和发版。
+    本模板附带 GitHub Actions 工作流的配置文件，CI 检测到 tag 会自动将 [MXU](https://github.com/MistEO/MXU) 与你的项目一同打包和发版。
+    产物结构：
+
+    ```tree
+    MaaXXX-{os}-{arch}-vX.Y.Z.zip
+    ├── mxu.exe (或 mxu)
+    ├── maafw/                 # MaaFramework 运行库（来自 deps/bin）
+    │   ├── MaaFramework.dll
+    │   ├── MaaToolkit.dll
+    │   └── MaaAgentBinary/
+    ├── interface.json
+    ├── resource/
+    ├── agent/                 # （若项目用了 Python agent）
+    ├── README.md
+    └── LICENSE
+    ```
+
+    > [!IMPORTANT]
+    > MXU 要求 `interface.json` 遵循 **PI V2 ≥ v2.5.0** 协议。若你 fork 模板前已有旧版 `interface.json`，
+    > 请参考 [PI V2 协议文档](https://github.com/MaaXYZ/MaaFramework/blob/main/docs/zh_cn/3.3-ProjectInterfaceV2%E5%8D%8F%E8%AE%AE.md) 升级。
 
     > [!NOTE]
     > 第一次操作前，需要**先**修改 Github 仓库设置 `Settings` - `Actions` - `General` - `Read and write permissions` - `Save`

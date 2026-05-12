@@ -72,28 +72,23 @@ def install_deps():
             dirs_exist_ok=True,
         )
     else:
+        # MXU 布局：deps/bin/* 扁平到 install/maafw/，
+        # 与 MXU README 约定一致（MaaFramework.dll 等在 maafw 根）
         shutil.copytree(
             working_dir / "deps" / "bin",
-            install_path / "runtimes" / get_dotnet_platform_tag() / "native",
+            install_path / "maafw",
             ignore=shutil.ignore_patterns(
                 "*MaaDbgControlUnit*",
                 "*MaaThriftControlUnit*",
                 "*MaaRpc*",
                 "*MaaHttp*",
-                "plugins",
-                "*.node",
                 "*MaaPiCli*",
             ),
             dirs_exist_ok=True,
         )
         shutil.copytree(
             working_dir / "deps" / "share" / "MaaAgentBinary",
-            install_path / "libs" / "MaaAgentBinary",
-            dirs_exist_ok=True,
-        )
-        shutil.copytree(
-            working_dir / "deps" / "bin" / "plugins",
-            install_path / "plugins" / get_dotnet_platform_tag(),
+            install_path / "maafw" / "MaaAgentBinary",
             dirs_exist_ok=True,
         )
 
