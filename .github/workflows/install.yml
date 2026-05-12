@@ -75,6 +75,10 @@ jobs:
         # MXU 是 Tauri 桌面应用，无 Android 构建产物 —— 故 matrix 不含 android
         os: [win, macos, linux]
         arch: [aarch64, x86_64]
+        exclude:
+          # MXU 当前 release 未提供 linux-aarch64 二进制（见 https://github.com/MistEO/MXU/releases）
+          - os: linux
+            arch: aarch64
       fail-fast: false
 
     steps:
